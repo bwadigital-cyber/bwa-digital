@@ -1008,6 +1008,7 @@
 
     form.addEventListener('submit', () => {
       
+
 const form = document.getElementById('contactForm');
 const submitButton = form.querySelector('button[type="submit"]');
 const status = document.getElementById('formStatus');
@@ -1055,7 +1056,8 @@ form.addEventListener('submit', async (event) => {
     if (error.name === 'AbortError') {
       status.textContent = 'O envio demorou demasiado tempo. Verifique a sua ligação e tente novamente.';
     } else {
-      status.textContent = error.message || 'Ocorreu um erro. Tente novamente.';
+      status.textContent = 'Não foi possível enviar. Verifique a ligação e tente novamente.';
+      console.error(error);
     }
 
   } finally {
